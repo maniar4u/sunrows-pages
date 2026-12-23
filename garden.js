@@ -17,13 +17,16 @@ const Garden = (() => {
     const tilt = rad(-23.44) * Math.cos(TAU * (n + 10) / 365), noon = 12 - lon / 15 - now.getTimezoneOffset() / 60 - late / 60
     const c = (Math.sin(rad(-0.833)) - Math.sin(rad(lat)) * Math.sin(tilt)) / (Math.cos(rad(lat)) * Math.cos(tilt))
     const half = c >= 1 ? 0 : c <= -1 ? 12 : Math.acos(c) / TAU * 24
-    return { rise: noon - half, set: noon + half, turns: c < 1 && c > -1 }
+    return { rise: noon - half, set: noon + half, turns: c < 1 && c > -1, day: n }
   }
+  /** The app's garden hour: real sunrise lands on 6:00 and real sunset on 19:36. */
+  const gardenHour = (h, rise, set) => set - rise < 0.01 ? h / 24 * 4.7 : h <= rise ? (rise <= 0 ? 6 : h / rise * 6) : h >= set ? (set >= 24 ? 19.6 : 19.6 + (h - set) / (24 - set) * 4.4) : 6 + (h - rise) / (set - rise) * 13.6
   function here(now = new Date()) {
     const at = place(), s = sun(at, now), t = now.getHours() + now.getMinutes() / 60, m = now.getMonth()
-    const hour = !s.turns ? (s.set - s.rise > 1 ? 'day' : 'night') : t < s.rise - 0.6 || t > s.set + 0.9 ? 'night' : t < s.rise + 1.2 ? 'dawn' : t < s.set - 1.6 ? 'day' : t < s.set ? 'evening' : 'dusk'
+    const g = gardenHour(t, Math.max(0, s.rise), Math.min(24, s.set))
+    const hour = g < 5.4 ? 'night' : g < 7.75 ? 'dawn' : g < 17.15 ? 'day' : g < 18.95 ? 'evening' : g < 20.45 ? 'dusk' : 'night'
     const tropics = Math.abs(at.lat) < 23.5, quarter = Math.floor(((m + 10 + (at.lat < 0 ? 6 : 0)) % 12) / 3)
-    return { season: tropics ? 'summer' : ['spring', 'summer', 'autumn', 'winter'][quarter], hour, tropics, sun: s }
+    return { season: tropics ? (s.day >= 160 && s.day < 300 ? 'rainy' : 'dry') : ['spring', 'summer', 'autumn', 'winter'][quarter], hour, tropics, sun: s }
   }
 
   const today = here(), picked = { season: 'auto', hour: 'auto' }
@@ -55,19 +58,34 @@ const Garden = (() => {
   const clock = h => { const d = new Date(); d.setHours(0, Math.round(h * 60), 0, 0); return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }
   const AT = { dawn: ['dawn', 'at dawn'], day: ['day', 'by day'], evening: ['evening', 'in the evening'], dusk: ['dusk', 'at dusk'], night: ['night', 'at night'] }
   function sentence() {
-    const s = today.sun, bloom = picked.season === 'auto' && today.tropics, name = bloom ? 'In bloom' : season()[0].toUpperCase() + season().slice(1)
+    const s = today.sun, name = { bloom: 'In bloom', rainy: 'Rainy season', dry: 'Dry season' }[season()] ?? season()[0].toUpperCase() + season().slice(1)
     if (picked.season !== 'auto' || picked.hour !== 'auto') return `${name}, ${AT[hour()][1]}. Auto goes back to the garden as it is where you are.`
     const times = s.turns ? ` The sun rises around ${clock(s.rise)} and sets around ${clock(s.set)}.` : ''
-    return (bloom ? `The garden is in bloom where you are, and it is ${AT[hour()][0]}.` : `It is ${season() === 'autumn' ? 'an' : 'a'} ${season()} ${AT[hour()][0]} where you are.`) + times
+    return (today.tropics ? `It is the ${season()} season where you are, and ${AT[hour()][0]}.` : `It is ${season() === 'autumn' ? 'an' : 'a'} ${season()} ${AT[hour()][0]} where you are.`) + times
   }
   // who is about in a season, as the app has it: birds all year, never a butterfly in winter
   function visitors() {
     const list = document.querySelector('.guide'); if (!list) return
     let n = 0
     for (const li of list.children) { const about = !li.dataset.in || li.dataset.in.includes(season()); li.classList.toggle('away', !about); n += about }
-    document.querySelector('.about').textContent = n === 24 ? 'In summer all 24 of them are about.' : `In ${season()}, ${n} of the 24 are about. The faded ones come back in a warmer season.`
+    document.querySelector('.about').textContent = n === 24 ? `${WHEN[season()] ?? 'In ' + season()}, all 24 kinds are about.` : `${WHEN[season()] ?? 'In ' + season()}, ${n} of the 24 kinds are about. The faded ones come in other seasons.`
   }
-  const PERCH = { spring: [0, 2], summer: [4, 3], autumn: [5, 4], winter: [2, 1] }       // blue tit, hoopoe, goldfinch, robin
+  // the first ten weeks of a garden, by the app's rules: a plant a week until there are five, then one every two weeks in place of the oldest
+  const KINDS = ['gazania', 'periwinkle', 'wood sorrel', 'fern'], PLAN = [[0, 0], [7, 1], [14, 3], [21, 2], [28, 0], [42, 2], [56, 0], [70, 1]], SPOTS = [0, 3, 1, 4, 2]
+  const stage = age => age >= 13 ? 3 : age >= 8 ? 2 : age >= 3 ? 1 : 0
+  const count = n => ['none', 'one', 'two', 'three', 'four', 'five'][n]
+  function weeks() {
+    const box = document.querySelector('.weeks'), range = box.querySelector('input'), day = +range.value, spots = box.querySelectorAll('.plant'), now = []
+    PLAN.forEach(([from, kind], i) => { if (from <= day) now[SPOTS[i % 5]] = { kind, stage: stage(day - from), fresh: day - from < 3, i } })
+    spots.forEach((el, i) => { el.classList.toggle('none', !now[i]); if (now[i]) { el.style.setProperty('--k', now[i].kind); el.style.setProperty('--s', now[i].stage) } })
+    const all = now.filter(Boolean), open = all.filter(p => p.stage === 3 && p.kind !== 3).length, fresh = all.find(p => p.fresh)
+    const news = !fresh ? '' : fresh.i < 5 ? ` A ${KINDS[fresh.kind]} has just sprouted.` : ` A ${KINDS[fresh.kind]} has just taken the oldest plant’s place.`
+    const text = `Day ${day || 1}: ${count(all.length)} ${all.length === 1 ? 'plant' : 'plants'}, ${count(open)} in flower.${news}`
+    box.querySelector('output').textContent = text; range.setAttribute('aria-valuetext', text)
+  }
+
+  const WHEN = { bloom: 'With the garden in bloom', rainy: 'In the rainy season', dry: 'In the dry season' }
+  const PERCH = { bloom: [5, 1], spring: [0, 2], summer: [4, 3], autumn: [5, 4], winter: [2, 1], rainy: [1, 3], dry: [6, 2] }       // sparrow, blue tit, hoopoe, goldfinch, robin, myna, bulbul
 
   function update() {
     root.dataset.season = season(); root.dataset.hour = hour()
@@ -78,12 +96,12 @@ const Garden = (() => {
     visitors(); air.change()
   }
 
-  // ---- what the season sends through the air: petals, leaves, snow; fireflies on summer nights
+  // ---- what the season sends through the air: petals, leaves, snow or rain; fireflies on summer nights
   const air = (() => {
     let cv, cx, kind = null, bits = [], raf = 0, seen = true, last = 0
-    const COLOURS = { spring: ['#fbdde6', '#f5c1d1', '#eba6bf'], autumn: ['#d8782a', '#c0472f', '#e0a03c', '#a8551f'], winter: ['#ffffff'], fireflies: ['#ffe98a'] }
-    const COUNT = { spring: 26, autumn: 22, winter: 90, fireflies: 22 }
-    const what = () => season() === 'summer' ? (hour() === 'night' || hour() === 'dusk' ? 'fireflies' : null) : season()
+    const COLOURS = { spring: ['#fbdde6', '#f5c1d1', '#eba6bf'], autumn: ['#d8782a', '#c0472f', '#e0a03c', '#a8551f'], winter: ['#ffffff'], rainy: ['#e0f0ff'], fireflies: ['#ffe98a'] }
+    const COUNT = { spring: 26, autumn: 22, winter: 90, rainy: 130, fireflies: 22 }
+    const what = () => ({ bloom: 1, summer: 1 })[season()] ? (hour() === 'night' || hour() === 'dusk' ? 'fireflies' : null) : season() === 'dry' || season() === 'rainy' && picked.season === 'auto' ? null : season()      // on Auto the app's rainy season is green, without falling rain
     const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0) }
     const bit = () => ({ x: Math.random(), y: Math.random(), s: Math.random(), p: Math.random() * TAU, c: Math.floor(Math.random() * 4) })
     function change() {
@@ -101,6 +119,10 @@ const Garden = (() => {
         if (kind === 'fireflies') {
           const x = (b.x + 0.03 * Math.sin(t * 0.23 + b.p)) * w, y = (0.56 + 0.4 * b.y + 0.025 * Math.sin(t * 0.37 + b.p * 3)) * h, a = Math.max(0, Math.sin(t * (0.5 + b.s * 0.5) + b.p))
           cx.globalAlpha = a * 0.22; cx.beginPath(); cx.arc(x, y, 9, 0, TAU); cx.fill(); cx.globalAlpha = a; cx.beginPath(); cx.arc(x, y, 1.8, 0, TAU); cx.fill(); continue
+        }
+        if (kind === 'rainy') {
+          b.y += dt * (0.9 + 0.5 * b.s); if (b.y > 1.05) { b.y = -0.05; b.x = Math.random() }
+          cx.globalAlpha = dim * (0.25 + 0.3 * b.s); cx.fillRect(b.x * w, b.y * h, 1.2, 12 + 12 * b.s); continue
         }
         const snow = kind === 'winter'
         b.y += dt * (snow ? 0.03 + 0.045 * b.s : 0.028 + 0.03 * b.s); if (b.y > 1.03) { b.y = -0.03; b.x = Math.random() }
@@ -126,6 +148,8 @@ const Garden = (() => {
     const cv = document.querySelector('.hero canvas'); if (cv) air.start(cv)
     const picker = document.querySelector('.picker')
     if (picker) { picker.hidden = false; picker.reset(); picker.addEventListener('change', e => { picked[e.target.name] = e.target.value; update() }) }
+    const box = document.querySelector('.weeks')
+    if (box) { box.hidden = false; box.querySelector('input').addEventListener('input', weeks); weeks() }
     for (const m of [tall, small]) m.addEventListener('change', update)
     update()
   })
