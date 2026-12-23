@@ -1,35 +1,36 @@
 <!doctype html>
-<html lang="en" data-season="summer" data-hour="day">
+<html lang="en" data-season="bloom" data-hour="day">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sunrows: Garden Launcher</title>
-<meta name="description" content="An Android home screen with a living garden behind your apps. Seven painted gardens follow your sunrise, sunset and seasons.">
+<meta name="description" content="An Android home screen with a living garden behind your apps. Seven painted gardens, six seasons, and light that follows your sunrise and sunset.">
 <link rel="canonical" href="https://maniar4u.github.io/sunrows-pages/">
-<meta property="og:type" content="website"><meta property="og:title" content="Sunrows: Garden Launcher"><meta property="og:description" content="An Android home screen with a living garden behind your apps. Seven painted gardens follow your sunrise, sunset and seasons.">
+<meta property="og:type" content="website"><meta property="og:title" content="Sunrows: Garden Launcher"><meta property="og:description" content="An Android home screen with a living garden behind your apps. Seven painted gardens, six seasons, and light that follows your sunrise and sunset.">
 <meta property="og:url" content="https://maniar4u.github.io/sunrows-pages/"><meta property="og:image" content="https://maniar4u.github.io/sunrows-pages/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8f3e7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141c16" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/noto-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="places.js"></script><script src="garden.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
-<div class="scene" data-scene="top"><noscript><img src="img/meadow-summer-day.webp" alt=""></noscript></div>
+<div class="scene" data-scene="top"><noscript><img src="img/meadow-bloom-day.webp" alt=""></noscript></div>
 <script>Garden.show(document.querySelector('.hero .scene'))</script>
 <canvas aria-hidden="true"></canvas>
 <div class="top">
 <a class="brand" href="./"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#F4ECD8"/><circle cx="54" cy="33" r="13" fill="#F2A23A"/><path d="M22 57H86M22 71H86M22 85H86" stroke="#4F8F3E" stroke-width="8" stroke-linecap="round"/></svg>Sunrows</a>
-<nav aria-label="Site"><a href="privacy.html">Privacy Policy</a><a href="mailto:connectmaniar@gmail.com">Contact</a></nav>
+<nav aria-label="Site"><a href="#grow" class="wide">How it grows</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav>
 </div>
 <div class="words">
 <h1>A home screen that follows the seasons</h1>
-<p>Sunrows is an Android launcher with a living garden behind your apps. It keeps your sunrise, your sunset and your time of year.</p>
+<p>Sunrows is an Android launcher with a living garden behind your apps. Its light follows your sunrise and sunset, and its seasons can follow your year.</p>
 </div>
 <form class="picker" hidden>
 <span class="creature perch" style="--c:2;--r:1" aria-hidden="true"></span>
-<fieldset><legend>Season</legend><div class="chips"><label><input type="radio" name="season" value="auto" checked><span>Auto</span></label><label><input type="radio" name="season" value="spring"><span>Spring</span></label><label><input type="radio" name="season" value="summer"><span>Summer</span></label><label><input type="radio" name="season" value="autumn"><span>Autumn</span></label><label><input type="radio" name="season" value="winter"><span>Winter</span></label></div></fieldset>
+<fieldset><legend>Season</legend><div class="chips"><label><input type="radio" name="season" value="auto" checked><span>Auto</span></label><label><input type="radio" name="season" value="bloom"><span>In bloom</span></label><label><input type="radio" name="season" value="spring"><span>Spring</span></label><label><input type="radio" name="season" value="summer"><span>Summer</span></label><label><input type="radio" name="season" value="autumn"><span>Autumn</span></label><label><input type="radio" name="season" value="winter"><span>Winter</span></label><label><input type="radio" name="season" value="rainy"><span>Rainy</span></label><label><input type="radio" name="season" value="dry"><span>Dry</span></label></div></fieldset>
 <fieldset><legend>Time of day</legend><div class="chips"><label><input type="radio" name="hour" value="auto" checked><span>Auto</span></label><label><input type="radio" name="hour" value="dawn"><span>Dawn</span></label><label><input type="radio" name="hour" value="day"><span>Day</span></label><label><input type="radio" name="hour" value="evening"><span>Evening</span></label><label><input type="radio" name="hour" value="dusk"><span>Dusk</span></label><label><input type="radio" name="hour" value="night"><span>Night</span></label></div></fieldset>
 <p class="now" aria-live="polite"></p>
 </form>
@@ -37,23 +38,44 @@
 <main id="main">
 <section class="day">
 <div class="lead"><h2>It keeps the same hours as you</h2><p>Dawn, evening and the first stars come when they come where you live. Sunrows works them out from your phone’s time zone, so it never asks for your location.</p></div>
-<div class="scene" data-scene="day"><img src="img/day-summer.webp" loading="lazy" alt="One meadow painted from dawn on the left, through day, evening and dusk, to a starry night on the right"></div>
+<div class="scene" data-scene="day"><img src="img/day-bloom.webp" loading="lazy" alt="One meadow painted from dawn on the left, through day, evening and dusk, to a starry night on the right"></div>
 <ol class="hours"><li>Dawn</li><li>Day</li><li>Evening</li><li>Dusk</li><li>Night</li></ol>
 </section>
 <section class="gardens">
-<div class="lead"><h2>Seven gardens, four seasons</h2><p>Blossom in spring, gold leaves in autumn, snow in winter. Let the year turn by itself, or stay in the season you love. Choose a season at the top of this page and these gardens change with it.</p></div>
+<div class="lead"><h2>Seven gardens, six seasons</h2><p>Blossom in spring, a big sun in summer, gold leaves in autumn, snow in winter, and a rainy and a dry season. Your garden starts in bloom and stays so until you choose. Keep the season you love, or pick Auto to follow the real year: four seasons, or rainy and dry in the tropics. These pictures change with the season at the top of this page.</p></div>
 <ul tabindex="0" aria-label="The seven gardens">
-<li><div class="scene" data-scene="cottage"><img src="img/cottage-summer.webp" loading="lazy" alt="A thatched cottage at the end of a path between deep flower borders"></div><h3>English cottage garden</h3></li>
-<li><div class="scene" data-scene="mughal"><img src="img/mughal-summer.webp" loading="lazy" alt="A domed red pavilion at the head of a long water channel with fountains"></div><h3>Mughal garden</h3></li>
-<li><div class="scene" data-scene="japanese"><img src="img/japanese-summer.webp" loading="lazy" alt="A red bridge over a pond, with raked gravel and a stone lantern"></div><h3>Japanese garden</h3></li>
-<li><div class="scene" data-scene="meadow"><img src="img/meadow-summer.webp" loading="lazy" alt="Rows of wildflowers and one old oak"></div><h3>Wildflower meadow</h3></li>
-<li><div class="scene" data-scene="tropical"><img src="img/tropical-summer.webp" loading="lazy" alt="Palms and bougainvillea around a blue pool"></div><h3>Tropical courtyard</h3></li>
-<li><div class="scene" data-scene="kitchen"><img src="img/kitchen-summer.webp" loading="lazy" alt="Vegetable beds along a path to a greenhouse"></div><h3>Kitchen garden</h3></li>
-<li><div class="scene" data-scene="courtyard"><img src="img/courtyard-summer.webp" loading="lazy" alt="A mango tree over a brick courtyard with pots and a striped rug"></div><h3>Mango tree courtyard</h3></li>
+<li><div class="scene" data-scene="cottage"><img src="img/cottage-bloom.webp" loading="lazy" alt="A thatched cottage at the end of a path between deep flower borders"></div><h3>English cottage garden</h3></li>
+<li><div class="scene" data-scene="mughal"><img src="img/mughal-bloom.webp" loading="lazy" alt="A domed red pavilion at the head of a long water channel with fountains"></div><h3>Mughal garden</h3></li>
+<li><div class="scene" data-scene="japanese"><img src="img/japanese-bloom.webp" loading="lazy" alt="A red bridge over a pond, with raked gravel and a stone lantern"></div><h3>Japanese garden</h3></li>
+<li><div class="scene" data-scene="meadow"><img src="img/meadow-bloom.webp" loading="lazy" alt="Rows of wildflowers and one old oak"></div><h3>Wildflower meadow</h3></li>
+<li><div class="scene" data-scene="tropical"><img src="img/tropical-bloom.webp" loading="lazy" alt="Palms and bougainvillea around a blue pool"></div><h3>Tropical courtyard</h3></li>
+<li><div class="scene" data-scene="kitchen"><img src="img/kitchen-bloom.webp" loading="lazy" alt="Vegetable beds along a path to a greenhouse"></div><h3>Kitchen garden</h3></li>
+<li><div class="scene" data-scene="courtyard"><img src="img/courtyard-bloom.webp" loading="lazy" alt="A mango tree over a brick courtyard with pots and a striped rug"></div><h3>Mango tree courtyard</h3></li>
 </ul>
 </section>
+<section class="grow" id="grow">
+<div class="lead"><h2>How your garden grows</h2><p>The garden plants itself, and nothing needs watering. This is a gazania, one of four plants; periwinkle and wood sorrel flower the same way, and the fern just grows. The journal in the app shows the day each new plant will come to yours.</p></div>
+<ol class="stages">
+<li><span><span class="plant" style="--k:0;--s:0"></span></span><b>Sprout</b><i>New</i></li>
+<li><span><span class="plant" style="--k:0;--s:1"></span></span><b>Young</b><i>Day 3</i></li>
+<li><span><span class="plant" style="--k:0;--s:2"></span></span><b>In bud</b><i>Day 8</i></li>
+<li><span><span class="plant" style="--k:0;--s:3"></span></span><b>In flower</b><i>Day 13</i></li>
+</ol>
+<div class="weeks" hidden>
+<div class="bed" aria-hidden="true"><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span></div>
+<label for="day">Drag through a garden’s first ten weeks</label>
+<input id="day" type="range" min="0" max="70" value="24">
+<output for="day"></output>
+</div>
+<dl class="facts">
+<div><dt>First, a plant every week</dt><dd>One sprout on the first day, then a new one each week until five are growing.</dd></div>
+<div><dt>Then one every two weeks</dt><dd>Each newcomer takes the place of the oldest plant, so the garden keeps changing.</dd></div>
+<div><dt>A rest in winter</dt><dd>In the winter season the plants stand in the snow without flowers, and bloom again in spring.</dd></div>
+<div><dt>Yours to change</dt><dd>Long-press a plant to swap it for another kind. The new one keeps its age, so a sprout stays a sprout.</dd></div>
+</dl>
+</section>
 <section class="visitors">
-<div class="lead"><h2>Someone always stops by</h2><p>Thirteen birds, ten butterflies and the fireflies visit through the year, at least two visitors a day. Tap one to meet it, and your journal remembers who came. <span class="about"></span></p></div>
+<div class="lead"><h2>Someone always stops by</h2><p>Thirteen birds come to every garden, ten butterflies each to the gardens that suit them, and fireflies glow on summer nights. At least two visitors land every day while it’s light, the butterflies on open flowers. Tap one to meet it, and your journal remembers who came. <span class="about"></span></p></div>
 <ul class="guide">
 <li><div><span class="creature bird" style="--c:2;--r:1"></span></div>Robin</li>
 <li><div><span class="creature bird" style="--c:5;--r:1"></span></div>House Sparrow</li>
@@ -68,37 +90,39 @@
 <li><div><span class="creature bird" style="--c:0;--r:5"></span></div>Skylark</li>
 <li><div><span class="creature bird" style="--c:3;--r:5"></span></div>Purple Sunbird</li>
 <li><div><span class="creature bird" style="--c:6;--r:5"></span></div>Rose-ringed Parakeet</li>
-<li data-in="spring summer autumn"><div><span class="creature" style="--c:0;--r:0"></span></div>Painted Lady</li>
-<li data-in="summer autumn"><div><span class="creature" style="--c:1;--r:0"></span></div>Monarch</li>
-<li data-in="spring summer autumn"><div><span class="creature" style="--c:2;--r:0"></span></div>Red Admiral</li>
-<li data-in="spring summer"><div><span class="creature" style="--c:3;--r:0"></span></div>Brimstone</li>
-<li data-in="spring summer"><div><span class="creature" style="--c:4;--r:0"></span></div>Blue Morpho</li>
-<li data-in="spring summer"><div><span class="creature" style="--c:5;--r:0"></span></div>Swallowtail</li>
-<li data-in="spring summer autumn"><div><span class="creature" style="--c:6;--r:0"></span></div>Cabbage White</li>
-<li data-in="spring summer"><div><span class="creature" style="--c:7;--r:0"></span></div>Orange Tip</li>
-<li data-in="spring summer autumn"><div><span class="creature" style="--c:0;--r:1"></span></div>Peacock</li>
-<li data-in="spring summer"><div><span class="creature" style="--c:1;--r:1"></span></div>Common Blue</li>
-<li data-in="spring summer"><div><span class="glow"></span></div>Fireflies</li>
+<li data-in="bloom spring summer autumn rainy dry"><div><span class="creature" style="--c:0;--r:0"></span></div>Painted Lady</li>
+<li data-in="bloom summer autumn dry"><div><span class="creature" style="--c:1;--r:0"></span></div>Monarch</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:2;--r:0"></span></div>Red Admiral</li>
+<li data-in="bloom spring summer rainy"><div><span class="creature" style="--c:3;--r:0"></span></div>Brimstone</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:4;--r:0"></span></div>Blue Morpho</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:5;--r:0"></span></div>Swallowtail</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:6;--r:0"></span></div>Cabbage White</li>
+<li data-in="bloom spring summer rainy"><div><span class="creature" style="--c:7;--r:0"></span></div>Orange Tip</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:0;--r:1"></span></div>Peacock</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:1;--r:1"></span></div>Common Blue</li>
+<li data-in="bloom summer"><div><span class="glow"></span></div>Fireflies</li>
 </ul>
 </section>
 <section class="plain">
 <div class="lead"><h2>In front of the garden, a simple home screen</h2></div>
-<dl>
+<dl class="facts">
 <div><dt>Your apps, close by</dt><dd>A dock, favourites and folders on the home screen, and a searchable list of everything else.</dd></div>
 <div><dt>Icons that belong</dt><dd>App icons take on the colours of your garden, in the look you like. Icon packs work too.</dd></div>
 <div><dt>A page for widgets</dt><dd>Your calendar, weather and notes have a page of their own, so the garden stays clear.</dd></div>
-<div><dt>A garden that grows</dt><dd>Flowers sprout and bloom as the weeks go by, and the journal keeps the story from the first day.</dd></div>
+<div><dt>A journal that writes itself</dt><dd>See who came to visit, what grows next, and your garden’s story from its first day.</dd></div>
 </dl>
 </section>
 <section class="promise">
 <h2>What grows here stays here</h2>
-<div><p>Sunrows has no internet access, so it can’t send anything anywhere. There are no accounts, no ads, no tracking and nothing to buy.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
+<div><p>Sunrows can’t go online, so nothing you do in it reaches us. There are no accounts, no ads, no tracking and nothing to buy.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
 </section>
 </main>
 <footer>
 <a class="brand" href="./"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#F4ECD8"/><circle cx="54" cy="33" r="13" fill="#F2A23A"/><path d="M22 57H86M22 71H86M22 85H86" stroke="#4F8F3E" stroke-width="8" stroke-linecap="round"/></svg>Sunrows</a>
 <a href="privacy.html">Privacy Policy</a>
-<a href="mailto:connectmaniar@gmail.com">connectmaniar@gmail.com</a>
+<a href="terms.html">Terms and Conditions</a>
+<a href="delete-data.html">Delete your data</a>
+<a href="contact.html">Contact</a>
 </footer>
 </body>
 </html>
