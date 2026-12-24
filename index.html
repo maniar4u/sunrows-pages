@@ -1,20 +1,130 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sunrows: Garden Live Wallpaper</title>
-<style>
-body{margin:0;background:#14201A;color:#EAF0E6;font:17px/1.6 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
-header{padding:20px;border-bottom:1px solid #2c4034}
-nav{max-width:720px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-nav b{color:#F2A23A;font-size:20px;margin-right:auto}
-a{color:#B8E0A0}
-main{max-width:720px;margin:auto;padding:24px 20px 60px}
-h1{color:#fff;margin-top:8px}
-h2{color:#F2A23A;font-size:19px;margin-top:28px}
-</style></head><body>
-<header><nav><b>Sunrows</b><a href="./">About</a><a href="privacy.html">Privacy Policy</a><a href="mailto:connectmaniar@gmail.com">Contact</a></nav></header>
-<main>
-<h1>Sunrows: Garden Live Wallpaper</h1>
-<p>A garden live wallpaper and home screen launcher for Android. The painted gardens follow your sunrise, sunset and seasons, and birds, butterflies and fireflies drop by.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.maniar.sunrows">Sunrows on Google Play</a></p>
-<p><a href="privacy.html">Privacy Policy</a> &middot; <a href="mailto:connectmaniar@gmail.com">connectmaniar@gmail.com</a></p>
-</main></body></html>
+<html lang="en" data-season="bloom" data-hour="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrows</title>
+<meta name="description" content="A garden live wallpaper and home screen launcher for Android. Seven painted gardens, six seasons, and light that follows your sunrise and sunset.">
+<link rel="canonical" href="https://maniar4u.github.io/sunrows-pages/">
+<meta property="og:type" content="website"><meta property="og:title" content="Sunrows"><meta property="og:description" content="A garden live wallpaper and home screen launcher for Android. Seven painted gardens, six seasons, and light that follows your sunrise and sunset.">
+<meta property="og:url" content="https://maniar4u.github.io/sunrows-pages/"><meta property="og:image" content="https://maniar4u.github.io/sunrows-pages/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f3e7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141c16" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/noto-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="places.js"></script><script src="garden.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<div class="scene" data-scene="top"><noscript><img src="img/meadow-bloom-day.webp" alt=""></noscript></div>
+<script>Garden.show(document.querySelector('.hero .scene'))</script>
+<canvas aria-hidden="true"></canvas>
+<div class="top">
+<a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="">Sunrows</a>
+<nav aria-label="Site"><a href="#grow" class="wide">How it grows</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav>
+</div>
+<div class="words">
+<h1>A home screen that follows the seasons</h1>
+<p>A garden live wallpaper and home screen launcher for Android. Its light follows your sunrise and sunset.</p>
+</div>
+<form class="picker" hidden>
+<span class="creature perch" style="--c:2;--r:1" aria-hidden="true"></span>
+<fieldset><legend>Season</legend><div class="chips"><label><input type="radio" name="season" value="auto" checked><span>Auto</span></label><label><input type="radio" name="season" value="bloom"><span>In bloom</span></label><label><input type="radio" name="season" value="spring"><span>Spring</span></label><label><input type="radio" name="season" value="summer"><span>Summer</span></label><label><input type="radio" name="season" value="autumn"><span>Autumn</span></label><label><input type="radio" name="season" value="winter"><span>Winter</span></label><label><input type="radio" name="season" value="rainy"><span>Rainy</span></label><label><input type="radio" name="season" value="dry"><span>Dry</span></label></div></fieldset>
+<fieldset><legend>Time of day</legend><div class="chips"><label><input type="radio" name="hour" value="auto" checked><span>Auto</span></label><label><input type="radio" name="hour" value="dawn"><span>Dawn</span></label><label><input type="radio" name="hour" value="day"><span>Day</span></label><label><input type="radio" name="hour" value="evening"><span>Evening</span></label><label><input type="radio" name="hour" value="dusk"><span>Dusk</span></label><label><input type="radio" name="hour" value="night"><span>Night</span></label></div></fieldset>
+<p class="now" aria-live="polite"></p>
+</form>
+</header>
+<main id="main">
+<section class="day">
+<div class="lead"><h2>It keeps the same hours as you</h2><p>Dawn, evening and the first stars come when they come where you live. Sunrows works them out from your phone’s time zone, so it never asks for your location.</p></div>
+<div class="scene" data-scene="day"><img src="img/day-bloom.webp" loading="lazy" alt="One meadow painted from dawn on the left, through day, evening and dusk, to a starry night on the right"></div>
+<ol class="hours"><li>Dawn</li><li>Day</li><li>Evening</li><li>Dusk</li><li>Night</li></ol>
+</section>
+<section class="gardens">
+<div class="lead"><h2>Seven gardens, six seasons</h2><p>Blossom in spring, a big sun in summer, gold leaves in autumn, snow in winter, and a rainy and a dry season. Your garden starts in bloom and stays so until you choose. Keep the season you love, or pick Auto to follow the real year: four seasons, or rainy and dry in the tropics. These pictures change with the season at the top of this page.</p></div>
+<ul tabindex="0" aria-label="The seven gardens">
+<li><div class="scene" data-scene="cottage"><img src="img/cottage-bloom.webp" loading="lazy" alt="A thatched cottage at the end of a path between deep flower borders"></div><h3>English cottage garden</h3></li>
+<li><div class="scene" data-scene="mughal"><img src="img/mughal-bloom.webp" loading="lazy" alt="A domed red pavilion at the head of a long water channel with fountains"></div><h3>Mughal garden</h3></li>
+<li><div class="scene" data-scene="japanese"><img src="img/japanese-bloom.webp" loading="lazy" alt="A red bridge over a pond, with raked gravel and a stone lantern"></div><h3>Japanese garden</h3></li>
+<li><div class="scene" data-scene="meadow"><img src="img/meadow-bloom.webp" loading="lazy" alt="Rows of wildflowers and one old oak"></div><h3>Wildflower meadow</h3></li>
+<li><div class="scene" data-scene="tropical"><img src="img/tropical-bloom.webp" loading="lazy" alt="Palms and bougainvillea around a blue pool"></div><h3>Tropical courtyard</h3></li>
+<li><div class="scene" data-scene="kitchen"><img src="img/kitchen-bloom.webp" loading="lazy" alt="Vegetable beds along a path to a greenhouse"></div><h3>Kitchen garden</h3></li>
+<li><div class="scene" data-scene="courtyard"><img src="img/courtyard-bloom.webp" loading="lazy" alt="A mango tree over a brick courtyard with pots and a striped rug"></div><h3>Mango tree courtyard</h3></li>
+</ul>
+</section>
+<section class="grow" id="grow">
+<div class="lead"><h2>How your garden grows</h2><p>The garden plants itself, and nothing needs watering. This is a gazania, one of four plants; periwinkle and wood sorrel flower the same way, and the fern just grows. The journal in the app shows the day each new plant will come to yours.</p></div>
+<ol class="stages">
+<li><span><span class="plant" style="--k:0;--s:0"></span></span><b>Sprout</b><i>New</i></li>
+<li><span><span class="plant" style="--k:0;--s:1"></span></span><b>Young</b><i>Day 3</i></li>
+<li><span><span class="plant" style="--k:0;--s:2"></span></span><b>In bud</b><i>Day 8</i></li>
+<li><span><span class="plant" style="--k:0;--s:3"></span></span><b>In flower</b><i>Day 13</i></li>
+</ol>
+<div class="weeks" hidden>
+<div class="bed" aria-hidden="true"><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span><span class="plant none" style="--k:0;--s:0"></span></div>
+<label for="day">Drag through a garden’s first ten weeks</label>
+<input id="day" type="range" min="0" max="70" value="24">
+<output for="day"></output>
+</div>
+<dl class="facts">
+<div><dt>First, a plant every week</dt><dd>One sprout on the first day, then a new one each week until five are growing.</dd></div>
+<div><dt>Then one every two weeks</dt><dd>Each newcomer takes the place of the oldest plant, so the garden keeps changing.</dd></div>
+<div><dt>A rest in winter</dt><dd>In the winter season the plants stand in the snow without flowers, and bloom again in spring.</dd></div>
+<div><dt>Yours to change</dt><dd>Long-press a plant to swap it for another kind. The new one keeps its age, so a sprout stays a sprout.</dd></div>
+</dl>
+</section>
+<section class="visitors">
+<div class="lead"><h2>Someone always stops by</h2><p>Thirteen birds come to every garden, ten butterflies each to the gardens that suit them, and fireflies glow on summer nights. At least two visitors land every day while it’s light, the butterflies on open flowers. Tap one to meet it, and your journal remembers who came. <span class="about"></span></p></div>
+<ul class="guide">
+<li><div><span class="creature bird" style="--c:2;--r:1"></span></div>Robin</li>
+<li><div><span class="creature bird" style="--c:5;--r:1"></span></div>House Sparrow</li>
+<li><div><span class="creature bird" style="--c:0;--r:2"></span></div>Blue Tit</li>
+<li><div><span class="creature bird" style="--c:3;--r:2"></span></div>Blackbird</li>
+<li><div><span class="creature bird" style="--c:6;--r:2"></span></div>Red-vented Bulbul</li>
+<li><div><span class="creature bird" style="--c:1;--r:3"></span></div>Common Myna</li>
+<li><div><span class="creature bird" style="--c:4;--r:3"></span></div>Hoopoe</li>
+<li><div><span class="creature bird" style="--c:7;--r:3"></span></div>Japanese White‑eye</li>
+<li><div><span class="creature bird" style="--c:2;--r:4"></span></div>Great Tit</li>
+<li><div><span class="creature bird" style="--c:5;--r:4"></span></div>Goldfinch</li>
+<li><div><span class="creature bird" style="--c:0;--r:5"></span></div>Skylark</li>
+<li><div><span class="creature bird" style="--c:3;--r:5"></span></div>Purple Sunbird</li>
+<li><div><span class="creature bird" style="--c:6;--r:5"></span></div>Rose-ringed Parakeet</li>
+<li data-in="bloom spring summer autumn rainy dry"><div><span class="creature" style="--c:0;--r:0"></span></div>Painted Lady</li>
+<li data-in="bloom summer autumn dry"><div><span class="creature" style="--c:1;--r:0"></span></div>Monarch</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:2;--r:0"></span></div>Red Admiral</li>
+<li data-in="bloom spring summer rainy"><div><span class="creature" style="--c:3;--r:0"></span></div>Brimstone</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:4;--r:0"></span></div>Blue Morpho</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:5;--r:0"></span></div>Swallowtail</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:6;--r:0"></span></div>Cabbage White</li>
+<li data-in="bloom spring summer rainy"><div><span class="creature" style="--c:7;--r:0"></span></div>Orange Tip</li>
+<li data-in="bloom spring summer autumn rainy"><div><span class="creature" style="--c:0;--r:1"></span></div>Peacock</li>
+<li data-in="bloom spring summer rainy dry"><div><span class="creature" style="--c:1;--r:1"></span></div>Common Blue</li>
+<li data-in="bloom summer"><div><span class="glow"></span></div>Fireflies</li>
+</ul>
+</section>
+<section class="plain">
+<div class="lead"><h2>In front of the garden, a simple home screen</h2><p><a href="https://play.google.com/store/apps/details?id=com.maniar.sunrows">Sunrows on Google Play</a></p></div>
+<dl class="facts">
+<div><dt>Your apps, close by</dt><dd>A dock, favourites and folders on the home screen, and a searchable list of everything else.</dd></div>
+<div><dt>Icons that belong</dt><dd>App icons in dark, light, clear or any colour you like, to match your garden.</dd></div>
+<div><dt>A clock where you want it</dt><dd>Move and resize it, and add the date and the weather. The weather comes from your phone’s own weather app and isn’t available on every phone.</dd></div>
+<div><dt>Widgets, tidily</dt><dd>Your calendar and notes have a page of their own, where you can move and resize them, so the garden stays clear.</dd></div>
+<div><dt>A journal that writes itself</dt><dd>See who came to visit, what grows next, and your garden’s story from its first day.</dd></div>
+<div><dt>As much as you like</dt><dd>Use the whole home screen or only the live wallpaper, and reduce motion if you want a still garden.</dd></div>
+</dl>
+</section>
+<section class="promise">
+<h2>What grows here stays here</h2>
+<div><p>Sunrows can’t go online, so nothing you do in it reaches us. There are no accounts, no ads, no tracking and nothing to buy.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
+</section>
+</main>
+<footer>
+<a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="">Sunrows</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms and Conditions</a>
+<a href="delete-data.html">Delete your data</a>
+<a href="contact.html">Contact</a>
+</footer>
+</body>
+</html>
